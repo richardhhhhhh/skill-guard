@@ -1,0 +1,30 @@
+{
+  "name": "@anthropic/skill-guard",
+  "version": "0.1.0",
+  "description": "Security scanner and runtime protection for Claude Code skills",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "skill-guard": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --test dist/**/*.test.js",
+    "scan": "node dist/cli/index.js scan"
+  },
+  "keywords": [
+    "claude-code",
+    "security",
+    "skills",
+    "plugin",
+    "scanner"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
