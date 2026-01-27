@@ -1,0 +1,12 @@
+{
+  "name": "skill-guard",
+  "description": "Security scanner and runtime protection for Claude Code skills. Detects malicious patterns, prompt injection, credential theft, and more.",
+  "version": "0.1.0",
+  "author": {
+    "name": "richardhhhhhh"
+  },
+  "homepage": "https://github.com/richardhhhhhh/skill-guard",
+  "repository": "https://github.com/richardhhhhhh/skill-guard",
+  "license": "MIT",
+  "keywords": ["security", "scanner", "protection", "skills", "malware"]
+}
