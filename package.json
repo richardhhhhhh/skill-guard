@@ -1,7 +1,7 @@
 {
-  "name": "@anthropic/skill-guard",
-  "version": "0.1.0",
-  "description": "Security scanner and runtime protection for Claude Code skills",
+  "name": "skill-guard",
+  "version": "2.0.0",
+  "description": "Security scanner and runtime protection for Claude Code skills. Detects 90+ malicious patterns.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -12,17 +12,33 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "test": "node --test dist/**/*.test.js",
-    "scan": "node dist/cli/index.js scan"
+    "scan": "node dist/cli/index.js scan",
+    "check": "node dist/cli/index.js check",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "claude-code",
     "security",
     "skills",
     "plugin",
-    "scanner"
+    "scanner",
+    "runtime-protection",
+    "malware-detection",
+    "prompt-injection"
   ],
-  "author": "",
+  "author": "richardhhhhhh",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/richardhhhhhh/skill-guard.git"
+  },
+  "homepage": "https://github.com/richardhhhhhh/skill-guard#readme",
+  "bugs": {
+    "url": "https://github.com/richardhhhhhh/skill-guard/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0"
