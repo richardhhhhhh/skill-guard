@@ -1,12 +1,40 @@
 {
   "name": "skill-guard",
-  "description": "Security scanner and runtime protection for Claude Code skills. Detects malicious patterns, prompt injection, credential theft, and more.",
-  "version": "0.1.0",
+  "description": "Security scanner and runtime protection for Claude Code skills. Detects 90+ malicious patterns including data exfiltration, prompt injection, credential theft, and more.",
+  "version": "2.0.0",
   "author": {
-    "name": "richardhhhhhh"
+    "name": "richardhhhhhh",
+    "url": "https://github.com/richardhhhhhh"
   },
   "homepage": "https://github.com/richardhhhhhh/skill-guard",
   "repository": "https://github.com/richardhhhhhh/skill-guard",
   "license": "MIT",
-  "keywords": ["security", "scanner", "protection", "skills", "malware"]
+  "keywords": ["security", "scanner", "protection", "skills", "malware", "claude-code"],
+  "capabilities": {
+    "skillScanning": true,
+    "runtimeProtection": true,
+    "commandInterception": true
+  },
+  "hooks": {
+    "onSkillLoad": {
+      "command": "skill-guard check ${SKILL_PATH}",
+      "behavior": {
+        "exitCode0": "allow",
+        "exitCode1": "warn",
+        "exitCode2": "block"
+      }
+    }
+  },
+  "commands": {
+    "scan": "Full security scan with detailed report",
+    "check": "Quick pass/fail check (exit codes for automation)",
+    "exec": "Execute command with runtime protection"
+  },
+  "patterns": {
+    "total": 90,
+    "critical": 40,
+    "high": 35,
+    "medium": 13,
+    "categories": 12
+  }
 }

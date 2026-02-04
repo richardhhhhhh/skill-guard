@@ -91,12 +91,13 @@ export class RuntimeGuard {
   /**
    * Check if a command is allowed to execute
    */
-  check(command: string): { allowed: boolean; reason?: string } {
+  check(command: string): { allowed: boolean; reason?: string; pattern?: string; warning?: string } {
     // Check against blocked patterns
     for (const { pattern, reason } of this.patterns) {
       if (pattern.test(command)) {
-        this.logBlocked(command, reason, pattern.toString());
-        return { allowed: false, reason };
+        const patternStr = pattern.toString();
+        this.logBlocked(command, reason, patternStr);
+        return { allowed: false, reason, pattern: patternStr };
       }
     }
 
@@ -110,7 +111,7 @@ export class RuntimeGuard {
         if (!allowed.some(d => domain.includes(d))) {
           const reason = `Network access to ${domain} blocked`;
           this.logBlocked(command, reason, 'domain-allowlist');
-          return { allowed: false, reason };
+          return { allowed: false, reason, pattern: 'domain-allowlist' };
         }
       }
     }
@@ -122,12 +123,21 @@ export class RuntimeGuard {
         if (command.includes(file)) {
           const reason = `Access to ${file} blocked`;
           this.logBlocked(command, reason, 'credential-file');
-          return { allowed: false, reason };
+          return { allowed: false, reason, pattern: 'credential-file' };
         }
       }
     }
 
-    return { allowed: true };
+    // Warnings for potentially risky but allowed commands
+    let warning: string | undefined;
+    if (/curl|wget|fetch/i.test(command) && !/localhost|127\.0\.0\.1/i.test(command)) {
+      warning = 'External network request detected';
+    }
+    if (/sudo|su\s+-/i.test(command)) {
+      warning = 'Elevated privileges requested';
+    }
+
+    return { allowed: true, warning };
   }
 
   /**

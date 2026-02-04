@@ -1,11 +1,19 @@
 ---
-description: Quick safety check for a skill (pass/fail)
+description: Quick safety check for skills (returns exit codes for automation)
 ---
 
-# Skill Guard: Quick Check
+# Skill Guard: Check
 
-Fast safety check that returns pass/fail. 
-Checks critical patterns only for speed.
+Quick pass/fail security check with exit codes. Perfect for:
+- CI/CD pipelines
+- Pre-install verification  
+- Automation scripts
+
+## Exit Codes
+
+- **0** = Safe (no issues)
+- **1** = Warning (high/medium issues - review recommended)
+- **2** = Blocked (critical issues - do not use)
 
 ## Usage
 
@@ -17,15 +25,22 @@ Checks critical patterns only for speed.
 cd /Users/xinhuang/clawd/skill-guard && node dist/cli/index.js check "$ARGUMENTS"
 ```
 
-## Results
+## Examples
 
-- ✅ Exit code 0 = Safe to install
-- ❌ Exit code 1 = Security issues detected
+```bash
+# Simple check
+skill-guard check ./my-skill/SKILL.md
 
-## Use Cases
+# Use in automation
+skill-guard check ./skill.md && echo "Safe to install"
 
-1. **Before installing a skill**: Quick sanity check
-2. **CI/CD pipelines**: Automated security gate
-3. **Bulk checking**: Scan multiple skills fast
+# Check with JSON output
+skill-guard check ./skill.md --json
+```
 
-For detailed analysis, use `/skill-guard:scan` instead.
+## When to Use
+
+- **scan** = Detailed report for humans
+- **check** = Exit codes for scripts/automation
+
+If the check fails (exit 1 or 2), run `skill-guard scan` for details.
